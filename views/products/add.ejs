@@ -1,0 +1,15 @@
+<% include('../layout', { title: 'Add Product', body: `
+<h2>Add Product</h2>
+<form action="/products/add" method="post" enctype="multipart/form-data">
+  <label>Name: <input name="name" required></label><br>
+  <label>Description: <textarea name="description"></textarea></label><br>
+  <label>Price: <input name="price" required></label><br>
+  <label>Category:
+    <select name="categoryId" required>
+      ${categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+    </select>
+  </label><br>
+  <label>Image: <input type="file" name="image" accept="image/*"></label><br>
+  <button type="submit">Save</button>
+</form>
+` }) %>

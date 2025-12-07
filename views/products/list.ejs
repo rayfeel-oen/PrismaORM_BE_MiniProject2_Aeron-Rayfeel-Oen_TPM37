@@ -1,0 +1,24 @@
+<% include('../layout', { title: 'Products', body: `
+<h2>Products</h2>
+<a href="/products/add">Add Product</a>
+<div class="grid">
+  ${products.map(p => `
+    <div class="card">
+      <div class="thumb">
+        ${p.image ? `<img src="/uploads/${p.image}" alt="${p.name}">` : '<div class="noimg">No image</div>'}
+      </div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <p>Category: ${p.category ? p.category.name : '-'}</p>
+        <p>Price: ${p.price}</p>
+        <div class="actions">
+          <a href="/products/edit/${p.id}">Edit</a>
+          <form action="/products/delete/${p.id}" method="post" style="display:inline" onsubmit="return confirm('Delete product?');">
+            <button type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  `).join('')}
+</div>
+` }) %>

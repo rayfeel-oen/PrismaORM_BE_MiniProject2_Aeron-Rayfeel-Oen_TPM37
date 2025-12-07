@@ -1,0 +1,21 @@
+<% include('../layout', { title: 'Categories', body: `
+<h2>Categories</h2>
+<a href="/categories/add">Add Category</a>
+<table class="table">
+  <thead><tr><th>ID</th><th>Name</th><th>Actions</th></tr></thead>
+  <tbody>
+    ${categories.map(c => `
+      <tr>
+        <td>${c.id}</td>
+        <td>${c.name}</td>
+        <td>
+          <a href="/categories/edit/${c.id}">Edit</a>
+          <form action="/categories/delete/${c.id}" method="post" style="display:inline" onsubmit="return confirm('Delete?');">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    `).join('')}
+  </tbody>
+</table>
+` }) %>

@@ -1,0 +1,16 @@
+<% include('../layout', { title: 'Edit Product', body: `
+<h2>Edit Product</h2>
+<form action="/products/edit/${product.id}" method="post" enctype="multipart/form-data">
+  <label>Name: <input name="name" value="${product.name}" required></label><br>
+  <label>Description: <textarea name="description">${product.description or ''}</textarea></label><br>
+  <label>Price: <input name="price" value="${product.price}" required></label><br>
+  <label>Category:
+    <select name="categoryId" required>
+      ${categories.map(c => `<option value="${c.id}" ${product.categoryId===c.id?'selected':''}>${c.name}</option>`).join('')}
+    </select>
+  </label><br>
+  <div>Current Image: ${product.image ? `<img src="/uploads/${product.image}" style="max-width:120px">` : 'No image'}</div>
+  <label>Replace Image: <input type="file" name="image" accept="image/*"></label><br>
+  <button type="submit">Update</button>
+</form>
+` }) %>

@@ -1,0 +1,7 @@
+<% include('../layout', { title: 'Add Category', body: `
+<h2>Add Category</h2>
+<form action="/categories/add" method="post">
+  <label>Name: <input name="name" required></label>
+  <button type="submit">Save</button>
+</form>
+` }) %>
